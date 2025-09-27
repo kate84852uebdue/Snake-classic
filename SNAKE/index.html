@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Snake </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fuente retro -->
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+  <!-- Enlace de diseños -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Icono -->
+  <link rel="icon" href="img/logoser-png.webp">
+
+</head>
+<body>
+  <div class="container">
+
+    <!-- Marcador -->
+    <div class="score">0</div>
+
+    <!-- Lienzo del juego -->
+    <canvas id="canvas" width="600" height="600"></canvas>
+
+    <!-- Menú -->
+    <div class="menu" id="menu">
+      <h2>SNAKE</h2>
+      <div class="characters">
+        <div id="snake-1" class="character" data-color="yellow">
+          <div class="snake-body yellow">
+            <div class="eye top"></div>
+            <div class="eye bottom"></div>
+          </div>
+        </div>
+        <div id="snake-2" class="character" data-color="green">
+          <div class="snake-body green">
+            <div class="eye top"></div>
+            <div class="eye bottom"></div>
+          </div>
+        </div>
+      </div>
+      <p>SELECCIONE UN PERSONAJE</p>
+      <button id="playBtn" type="button">JUGAR</button>
+    </div>
+  </div>
+
+ <footer>
+  Videojuego desarrollado por 
+  <span class="bold">Grupo No.7: Katherine Ordóñez, Brenda Rosales, Alejandro Figueroa, Juan Hernández y Jennyfer Ramírez</span> 
+  para <span class="bold">Examen</span> con fines educativos únicamente - @2025
+</footer>
+
+  <!-- Script del juego -->
+  <script src="js/script.js"></script>
+</body>
+</html>

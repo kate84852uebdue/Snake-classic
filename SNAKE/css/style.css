@@ -1,0 +1,169 @@
+* {
+  font-family: 'Silkscreen', sans-serif; /* Fuente retro Silkscreen con respaldo sans-serif */
+  margin: 0; /* Elimina márgenes */
+  box-sizing: border-box; /* Hace que width/height incluyan borde y padding */
+}
+
+body { 
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100vh; /* Ocupa toda la altura visible de la pantalla */
+  display: flex; /* Activa flexbox */
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  background-color: #13171D; /* Fondo oscuro */
+  flex-direction: column;  /* apila contenido en columna */
+  padding-bottom: 50px; /* deja espacio para el footer */
+}
+
+.container { /* Contenedor principal del juego */
+  position: relative; /* Permite usar posiciones absolutas dentro */
+  color: white; /* Texto en blanco */
+}
+
+#canvas { /* Área del juego (lienzo) */
+  border: 2px solid rgb(207,235,244); /* Borde celeste */
+  box-shadow: 0 0 10px rgb(91,199,223); /* Brillo alrededor */
+  max-width: 90vw; /* No supera el 90% del ancho de la pantalla */
+  max-height: 90vw; /* No supera el 90% del alto de la pantalla */
+}
+
+.score { /* Marcador de puntaje */
+  position: absolute; /* Se ubica sobre el canvas */
+  top: 0; /* Arriba */
+  left: 12px; /* A la izquierda */
+  font-size: 40px; /* Texto grande */
+  text-shadow: 0 0 5px #4ee89a, 0 0 10px #4ee89a; /* Efecto de brillo verde */
+}
+
+.menu { /* Menú inicial */
+  border: 2px solid white; /* Borde blanco */
+  background-color: rgba(0,0,0,0.7); /* Fondo negro transparente */
+  border-radius: 8px; /* Esquinas redondeadas */
+  position: absolute; /* Centrado absoluto */
+  width: 70%; /* Ancho del menú */
+  height: 70%; /* Alto del menú */
+  top: 50%; /* Mitad vertical */
+  left: 50%; /* Mitad horizontal */
+  transform: translate(-50%, -50%); /* Ajuste exacto al centro */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Organiza elementos en columna */
+  align-items: center; /* Centra horizontal */
+  justify-content: space-around; /* Espaciado uniforme */
+  z-index: 10; /* Encima de todo */
+  animation: fadeIn 0.5s ease; /* Animación de entrada */
+}
+
+.menu h2 { /* Título del menú */
+  font-size: 70px; /* Texto grande */
+}
+
+.characters { /* Contenedor de personajes */
+  width: 100%; /* Ocupa todo el ancho del menú */
+  display: flex; /* Los organiza en fila */
+  justify-content: center; /* Centra personajes */
+  gap: 15px; /* Espacio entre personajes */
+}
+
+.character { /* Caja de cada personaje */
+  border: 2px solid white; /* Borde blanco */
+  border-radius: 10px; /* Esquinas redondeadas */
+  cursor: pointer; /* Aparece mano al pasar el mouse */
+  padding: 10px; /* Espacio interno */
+}
+
+.character:hover { /* Efecto al pasar el mouse */
+  background-color: rgba(255,255,255,0.1); /* Fondo gris transparente */
+}
+
+.character.selected { /* Personaje seleccionado */
+  border: 3px solid #4ee89a; /* Borde verde brillante */
+  background-color: rgba(255,255,255,0.2); /* Fondo más claro */
+}
+
+.snake-body { /* Mini-cuerpo de serpiente en menú */
+  width: 150px; /* Largo */
+  height: 15px; /* Grosor */
+  border-radius: 10px; /* Bordes redondeados */
+  position: relative; /* Para colocar los ojos dentro */
+}
+
+.snake-body.yellow { /* Cuerpo amarillo */
+  background: #f6c75b;
+}
+
+.snake-body.green { /* Cuerpo verde */
+  background: #4ee89a;
+}
+
+.eye { /* Ojo de la serpiente */
+  position: absolute; /* Posicionado dentro del cuerpo */
+  width: 8px; /* Tamaño del ojo */
+  height: 8px;
+  background: white; /* Blanco */
+  border-radius: 50%; /* Circular */
+}
+
+.eye.top { left: 130px; top: -6px; } /* Ojo superior */
+.eye.bottom { left: 130px; top: 6px; } /* Ojo inferior */
+
+.eye::after { /* Pupila dentro del ojo */
+  content: ""; /* Elemento vacío */
+  position: absolute;
+  left: 2px; /* Desplazamiento interno */
+  top: 2px;
+  width: 3px; /* Tamaño pequeño */
+  height: 3px;
+  background: black; /* Pupila negra */
+  border-radius: 50%; /* Circular */
+}
+
+.menu p { /* Texto en menú */
+  font-size: 15px; /* Texto pequeño */
+  animation: blink 1s infinite; /* Animación de parpadeo */
+}
+
+@keyframes blink { /* Animación del texto */
+  0% {opacity: 1;} /* Visible */
+  50% {opacity: 0;} /* Invisible */
+  100% {opacity: 1;} /* Visible otra vez */
+}
+
+#playBtn { /* Botón JUGAR */
+  padding: 8px 16px; /* Espacio interno */
+  border: none; /* Sin borde */
+  background: white; /* Fondo blanco */
+  color: black; /* Texto negro */
+  border-radius: 5px; /* Esquinas redondeadas */
+  cursor: pointer; /* Mano al pasar el mouse */
+  font-size: 16px; /* Tamaño medio */
+}
+
+#playBtn:hover { /* Efecto hover en botón */
+  background: #4ee89a; /* Verde */
+  color: white; /* Texto blanco */
+  transform: scale(1.05); /* Aumenta tamaño */
+  transition: 0.2s; /* Suaviza animación */
+}
+
+@keyframes fadeIn { /* Animación para menú */
+  from { opacity: 0; transform: translate(-50%, -60%); } /* Inicia invisible y más arriba */
+  to { opacity: 1; transform: translate(-50%, -50%); } /* Termina centrado y visible */
+}
+
+footer {
+  position: fixed;      /* Se queda fijo en la pantalla */
+  bottom: 0;            /* Lo pega al borde inferior */
+  left: 0;              /* Lo alinea desde el borde izquierdo */
+  width: 100%;          /* Ocupa todo el ancho de la página */
+  text-align: center;   /* Centra el texto */
+  font-size: 10px;      /* Tamaño pequeño */
+  color: #ccc;          /* Gris clarito */
+  background: #13171D;  /* Igual al fondo de la página */
+  padding: 10px 0;      /* Espaciado arriba y abajo */
+  border-top: 1px solid #4ee89a; /* Línea decorativa arriba */
+  z-index: 20; /* Encima de todo, pero fuera del juego */
+}
+
+.bold {
+  font-weight: bold;
+}
